@@ -2,12 +2,13 @@
 
 Random utilities to analyze, manipulate, simplify, convert or compile JSON Schema.
 
+![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)
 ![Status](https://github.com/zx80/json-schema-utils/actions/workflows/package.yml/badge.svg?branch=post&style=flat)
 ![Tests](https://img.shields.io/badge/tests-304%20✓-success)
 ![Issues](https://img.shields.io/github/issues/zx80/json-schema-utils?style=flat)
 ![Version](https://img.shields.io/pypi/v/json-schema-utils)
 ![Python](https://img.shields.io/badge/python-3-informational)
-![Badges](https://img.shields.io/badge/badges-7-informational)
+![Badges](https://img.shields.io/badge/badges-8-informational)
 ![License](https://img.shields.io/pypi/l/json-schema-utils?style=flat)
 
 ## Installation
