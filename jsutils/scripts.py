@@ -753,14 +753,13 @@ VERSIONS = { 8: 2019, 9: 2020, 10: 9999 }
 # known js versions, 5 exists but is (nearly) identical to a neightbour
 JS_VERSIONS = { 3, 4, 6, 7, 2019, 2020, 9999 }
 
-# NOTE compatibility numbers must be in order, we just check processed items
-# FIXME the spec is not well defined, this is a strict interpretation
+# match spec pseudo code
 def is_compatible(version: int, compatibility: str) -> bool:
     # translate to js versions
     version = VERSIONS.get(version, version)
     assert version in JS_VERSIONS, f"unexpected JSON Schema version: {version}"
     # process in order
-    current, started = 0, True
+    current, valid = 0, True
     for item in compatibility.split(","):
         vs = re.search(r"^(|=|<=)(\d+)$", item)
         assert vs is not None, f"invalid compatibility item: {item}"
@@ -768,24 +767,16 @@ def is_compatible(version: int, compatibility: str) -> bool:
         assert iversion > current, f"unordered compatibility item: {item}"
         current = iversion
         if icmp == "=":
-            if version == iversion:
-                return True
-            elif version < iversion:  # ???
-                return False
-            started = False
+            valid = version == iversion
         elif icmp == "":  # section start
-            if version < iversion:
-                return False
-            started = True
+            valid = version >= iversion
         elif icmp == "<=":  # section end
-            assert started, f"unstarted compatibility section: {item}"
-            if version <= iversion:
-                return True
-            started = False
-            # else proceed, but if the next one is <= as well this is strange
+            valid = version <= iversion
         else:  # dead code
             assert False, f"unexpected compatibility comparison: {icmp}"
-    return started
+        if version <= iversion:  # this avoids ambiguities
+            break
+    return valid
 
 def jsu_runner(xargs: list[str]|None = None) -> int:
 
