@@ -1,5 +1,6 @@
 import sys
 import os
+import re
 from typing import Any
 from collections.abc import Callable
 import copy
@@ -746,27 +747,45 @@ def json_schema_to_python_checker(
         return lambda _: True
 
 
+# new versioning, which fails if there are 2 version in a single year
 VERSIONS = { 8: 2019, 9: 2020, 10: 9999 }
 
-# schema version check for tests, with an ugly semantics
+# known js versions, 5 exists but is (nearly) identical to a neightbour
+JS_VERSIONS = { 3, 4, 6, 7, 2019, 2020, 9999 }
+
+# NOTE compatibility numbers must be in order, we just check processed items
+# FIXME the spec is not well defined, this is a strict interpretation
 def is_compatible(version: int, compatibility: str) -> bool:
-    compatible: bool|None = None
+    # translate to js versions
     version = VERSIONS.get(version, version)
+    assert version in JS_VERSIONS, f"unexpected JSON Schema version: {version}"
     # process in order
+    current, started = 0, True
     for item in compatibility.split(","):
-        if item.startswith("="):
-            if version == int(item[1:]):
+        vs = re.search(r"^(|=|<=)(\d+)$", item)
+        assert vs is not None, f"invalid compatibility item: {item}"
+        icmp, iversion = vs.group(1), int(vs.group(2))
+        assert iversion > current, f"unordered compatibility item: {item}"
+        current = iversion
+        if icmp == "=":
+            if version == iversion:
                 return True
-        elif item.startswith("<="):  # section end
-            if compatible is None or compatible:
-                compatible = version <= int(item[2:])
-                if compatible:
-                    return compatible
-                else:  # proceed to another section
-                    compatible = None
-        else:  # section start
-            compatible = version >= int(item)
-    return compatible if isinstance(compatible, bool) else False
+            elif version < iversion:  # ???
+                return False
+            started = False
+        elif icmp == "":  # section start
+            if version < iversion:
+                return False
+            started = True
+        elif icmp == "<=":  # section end
+            assert started, f"unstarted compatibility section: {item}"
+            if version <= iversion:
+                return True
+            started = False
+            # else proceed, but if the next one is <= as well this is strange
+        else:  # dead code
+            assert False, f"unexpected compatibility comparison: {icmp}"
+    return started
 
 def jsu_runner(xargs: list[str]|None = None) -> int:
 
