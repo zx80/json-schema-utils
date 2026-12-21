@@ -1,5 +1,6 @@
 # JSON Schema Utils Backlog
 
+- [x] convert: add compat variant for `geo`
 - [ ] jsts: consider running some/all `validation/tests/optional/*.json`?
 - [ ] pr: coverage?
 - [ ] model: handle predef collisions gracefully?

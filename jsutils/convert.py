@@ -2155,7 +2155,7 @@ ID2MODEL: dict[str, tuple[str|None, str|None]] = {
     ),
     "https://geojson.org/schema/GeoJSON.json": (
         f"{JM}/geo.model.json",
-        f"{JM}/geo.model.json",
+        f"{JM}/geo-compat.model.json",
     ),
     f"{SS}/lazygit.json": (
         f"{JM}/lazygit.model.json",
