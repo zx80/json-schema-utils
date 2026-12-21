@@ -1,5 +1,9 @@
 # JSON Schema Utils Versions
 
+## JSU 1.0.4 on 2026-12-21
+
+- jsts: fix version filter
+
 ## JSU 1.0.3 on 2026-11-28
 
 - jsts: rewrite runner for new JSTS common tests
