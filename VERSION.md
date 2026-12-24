@@ -1,5 +1,9 @@
 # JSON Schema Utils Versions
 
+## JSU 1.0.5 on 2026-12-24
+
+- convert: add compat variant for `geo`
+
 ## JSU 1.0.4 on 2026-12-21
 
 - jsts: fix version filter
