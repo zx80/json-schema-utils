@@ -1,5 +1,7 @@
 # JSON Schema Utils Backlog
 
+- [ ] jsts: update to latest release
+- [ ] convert: add an openapi compat model
 - [ ] jsts: consider running some/all `validation/tests/optional/*.json`?
 - [ ] pr: coverage?
 - [ ] model: handle predef collisions gracefully?
