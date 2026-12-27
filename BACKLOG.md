@@ -1,5 +1,6 @@
 # JSON Schema Utils Backlog
 
+- [ ] convert: add conversion options as comments to output
 - [ ] jsts: update to latest release
 - [ ] convert: add an openapi compat model
 - [ ] jsts: consider running some/all `validation/tests/optional/*.json`?
