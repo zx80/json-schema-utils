@@ -164,12 +164,14 @@ jsu runner --quiet --schema-version 7 $JSTS_HOME/validation/tests/const.json
 ## Contributing
 
 Please take note of our [NO AI](.NO_AI/README.md) contribution policy:
+This repository is maintained by human beings who find delegating human interactions to machines highly disrespectful.
+If you do not bother writing sentences to communicate with us, why should we bother reading them?
 
 - Contributions written by humans are welcome, feel free to PR, report issues, suggest ideads.
 - Contributions written with AI/LLM tools (eg an agent), are **not** welcome.
 
 ## TODO
 
-- propagate non type under containers (`*Of`, `if`, `then`, `else`, reference?)
+- propagate known type under containers (`*Of`, `if`, `then`, `else`, reference?)
   to reduce false positive errors/warnings.
 - simplify: deduplicate constants in enum?
