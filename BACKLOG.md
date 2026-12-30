@@ -2,8 +2,8 @@
 
 - [x] pr: add _NO AI_ policy file copied from `yt-dlp` repository
 - [x] convert: add conversion options as comments to output
+- [x] convert: add compat models for OpenAPI 3.1.x
 - [ ] jsts: update to latest release
-- [ ] convert: add an openapi compat model
 - [ ] jsts: consider running some/all `validation/tests/optional/*.json`?
 - [ ] pr: coverage?
 - [ ] model: handle predef collisions gracefully?
