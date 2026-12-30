@@ -4,6 +4,7 @@ import logging
 import sys
 import re
 from importlib.metadata import version as pkg_version
+from pathlib import Path
 
 log = logging.getLogger("JSU")
 
