@@ -1,5 +1,6 @@
 # JSON Schema Utils Backlog
 
+- [x] pr: add _NO AI_ policy file copied from `yt-dlp` repository
 - [ ] convert: add conversion options as comments to output
 - [ ] jsts: update to latest release
 - [ ] convert: add an openapi compat model
