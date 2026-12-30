@@ -413,17 +413,18 @@ def jsu_pretty(xargs: list[str]|None = None):
 
     return 0
 
-def jsu_model(xargs: list[str]|None = None) -> int:
+def _setup_model_opts(arg):
+    """Setup JSON Model convertion options."""
 
-    ap = argparse.ArgumentParser(
-        prog="jsu-model",
-        description="Convert JSON Schema to JSON Model",
-    )
-    arg = ap.add_argument
-    ap_common(arg)
+    # conversion version
+    arg("--schema-version", "-V", dest="sversion", type=int, default=0,
+        help="set input JSON Schema version")
+
+    # remote schemas
     arg("--cache", type=str, default=None, help="cache directory for remote schemas")
     arg("--map", "-m", default=[], action="append", help="url local mapping \"src=dst\"")
 
+    # actual conversion options
     arg("--id", action="store_true", default=False,
         help="enable $id lookup")
     arg("--no-id", dest="id", action="store_false",
@@ -470,8 +471,15 @@ def jsu_model(xargs: list[str]|None = None) -> int:
     arg("--no-modernize", dest="modernize", action="store_false",
         help="do not modernize schema")
 
-    arg("--schema-version", "-V", dest="sversion", type=int, default=0,
-        help="set JSON Schema version")
+def jsu_model(xargs: list[str]|None = None) -> int:
+
+    ap = argparse.ArgumentParser(
+        prog="jsu-model",
+        description="Convert JSON Schema to JSON Model",
+    )
+    arg = ap.add_argument
+    ap_common(arg)
+    _setup_model_opts(arg)
     arg("--out", "-o", default="-", help="set model output file")
     arg("schemas", nargs="*", help="schemas to process")
     args = ap.parse_args(xargs)
@@ -522,61 +530,11 @@ def jsu_compile(xargs: list[str]|None = None) -> int:
     arg = ap.add_argument
     ap_common(arg, with_backend=True)
 
+    # common conversion options
+    _setup_model_opts(arg)
+
+    # where is the runtime
     arg("--runtime", default=False, action="store_true", help="output runtime directory and exit")
-
-    # schema to model conversion
-    arg("--schema-version", "-V", dest="sversion", type=int, default=0,
-        help="set input JSON Schema version")
-
-    # conversion options
-    arg("--id", action="store_true", default=False,
-        help="enable $id lookup")
-    arg("--no-id", dest="id", action="store_false",
-        help="disable $id lookup (*)")
-    arg("--download", "-dl", default=False, action="store_true",
-        help="download model urls")
-    arg("--no-download", "-ndl", dest="download", action="store_true",
-        help="do not download model urls (*)")
-    arg("--strict", action="store_true", default=True,
-        help="reject doubtful schemas (*)")
-    arg("--no-strict", dest="strict", action="store_false",
-        help="accept doubtful schemas")
-    arg("--fix", "-F", action="store_true", default=True,
-        help="fix common schema issues (*)")
-    arg("--no-fix", "-nF", dest="fix", action="store_false",
-        help="do not fix common schema issues")
-    arg("--resilient", default=False, action="store_true",
-        help="return something whatever")
-    arg("--no-resilient", dest="resilient", action="store_false",
-        help="may fail (*)")
-    arg("--vocab", default=True, action="store_true",
-        help="apply vocabulary filter (*)")
-    arg("--no-vocab", dest="vocab", action="store_false",
-        help="do not apply vocabulary filter")
-    arg("--modernize", default=True, action="store_true",
-        help="modernize schema (*)")
-    arg("--no-modernize", dest="modernize", action="store_false",
-        help="do not modernize schema")
-    arg("--type", default=True, action="store_true",
-        help="type schema before conversion (*)")
-    arg("--no-type", dest="type", action="store_false",
-        help="do not type schema before conversion")
-    arg("--simple", default=True, action="store_true",
-        help="simplify schema before conversion (*)")
-    arg("--no-simple", dest="simple", action="store_false",
-        help="do not simplify schema before conversion")
-    arg("--options", default=True, action="store_true",
-        help="show conversion options in generated model (*)")
-    arg("--no-options", dest="options", action="store_false",
-        help="do not show conversion options in generated model")
-    arg("--testing", default=False, action="store_true",
-        help="whether under testing")
-    arg("--no-testing", dest="testing", action="store_false",
-        help="not under testing (*)")
-
-    # remote schemas
-    arg("--cache", type=str, default=None, help="cache directory for remote schemas")
-    arg("--map", "-m", default=[], action="append", help="url local mapping \"src=dst\"")
 
     # how to run the jmc backend
     arg("--backend", "-b", type=str, default="p", choices=["p", "f", "n"],
