@@ -2178,9 +2178,9 @@ ID2MODEL: dict[str, tuple[str|None, str|None]] = {
 # https://spec.openapis.org/oas/#schema-iterations
 # OpenAPI 3.1 iterations
 for pubdate in [
-        "2026‑11‑05", "2026‑08‑03", "2025‑11‑23", "2025‑09‑15", "2025‑08‑31",
-        "2025‑02‑13", "2024‑11‑14", "2022‑10‑07", "2022‑02‑27", "2021‑09‑28",
-        "2021‑05‑20", "2021‑04‑15", "2021‑03‑02"
+        "2026-11-05", "2026-08-03", "2025-11-23", "2025-09-15", "2025-08-31",
+        "2025-02-13", "2024-11-14", "2022-10-07", "2022-02-27", "2021-09-28",
+        "2021-05-20", "2021-04-15", "2021-03-02"
     ]:
     ID2MODEL[f"https://spec.openapis.org/oas/3.1/schema/{pubdate}"] = (
         f"{JM}/openapi-31-wip.model.json",
@@ -2237,15 +2237,15 @@ def schema_to_model(
     rec_log.setLevel(level)
     reset()
 
-    model = None
+    model, sid, surl = None, None, None
     if use_id and isinstance(schema, dict):
         sid = (schema["$id"] if "$id" in schema else
                schema["id"] if "id" in schema else
                schema2id(schema))
         if sid in ID2MODEL:
-            url = ID2MODEL[sid][0 if fix else 1]
-            if url is not None:
-                model = resolver.get(url) if download else f"${url}"
+            surl = ID2MODEL[sid][0 if fix else 1]
+            if surl is not None:
+                model = resolver.get(surl) if download else f"${surl}"
                 log.info(f"using predefined model for {sid}: {model}")
         else:
             log.debug(f"no predefined model for {sid}")
@@ -2300,5 +2300,9 @@ def schema_to_model(
         }
         if not testing:
             model["#.jsu"]["jsu"] = jsu_version(False)
+        if sid is not None:
+            model["#.jsu"]["id"] = sid
+            if surl is not None:
+                model["#.jsu"]["url"] = surl
 
     return model
