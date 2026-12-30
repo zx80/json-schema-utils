@@ -1,5 +1,18 @@
 {
   "#": "yamllint uses a set of rules to check source files for problems.",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "$": {
     "allRules": "$ignore",
     "ignore": {

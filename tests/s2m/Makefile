@@ -7,7 +7,7 @@ F.model     = $(F.schema:%.schema.json=%.model.json)
 F.gen       = $(F.model)
 F.tmp       = $(F.gen:%.json=%.tmp.json)
 
-MODEL.opts  = --no-strict --fix
+MODEL.opts  = --no-strict --fix --options --testing
 
 .PHONY: gen
 gen: $(F.gen)
@@ -47,3 +47,10 @@ check: $(F.tmp)
 	  fi
 	done
 	! [ "$$bad" ]
+
+.PHONY: accept
+accept:
+	for tmp in *.tmp.json ; do
+	  ref=$${tmp/.tmp./.}
+	  mv $$tmp $$ref
+	done

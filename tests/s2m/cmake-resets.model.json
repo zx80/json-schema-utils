@@ -1,5 +1,18 @@
 {
   "#": "The presets specify the generator and the build directory, and optionally a list of variables and other arguments to pass to CMake.",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "$": {
     "$schema": {
       "#": "The schema against which to verify this document.",

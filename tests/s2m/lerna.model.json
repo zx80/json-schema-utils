@@ -1,6 +1,19 @@
 {
   "": "$ANY",
   "#": "Lerna is a tool used in JavaScript monorepo projects. The lerna.json file is\nused to configure lerna to to best fit your project.",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "?command": {
     "": "$ANY",
     "#": "Options for the CLI commands.",

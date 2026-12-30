@@ -1,5 +1,18 @@
 {
   "#": "JSON Model generated from a JSON Schema with json-schema-utils",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "?$schema": {
     "#": "Ignored. Can be set to get completions, validations and documentation in some editors.",
     "@": ""

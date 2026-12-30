@@ -1,5 +1,18 @@
 {
   "#": "The .clang-format file is a YAML file defining formatting styles used by clang-format.\r\r see https://clang.llvm.org/docs/ClangFormatStyleOptions.html",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "&": [
     {
       "": "$ANY",

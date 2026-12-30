@@ -1,5 +1,18 @@
 {
   "#": "UI settings\nhttps://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#default",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "$": {
     "color": {
       "&": [

@@ -1,6 +1,19 @@
 {
   "": "$ANY",
   "#": "JSON Model generated from a JSON Schema with json-schema-utils",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "?FileOptions": {
     "": "$ANY",
     "#": "Used to define which directories and files should be included in OmniSharp's project file / solution file discovery process. Not individual .cs files.",

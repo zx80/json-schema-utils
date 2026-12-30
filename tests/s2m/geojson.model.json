@@ -1,5 +1,18 @@
 {
   "#": "JSON Model generated from a JSON Schema with json-schema-utils",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "^": [
     {
       "": "$ANY",

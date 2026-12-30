@@ -1,6 +1,19 @@
 {
   "": "$ANY",
   "#": "Configuration file for StyleCop Analyzers",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "?settings": {
     "#": "The top-level object containing configuration properties for built-in rules.",
     "?documentationRules": {

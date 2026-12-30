@@ -1,6 +1,19 @@
 {
   "": "$ANY",
   "#": "Configuration file as an alternative for configuring your repository in the settings page.",
+  "#.jsu": {
+    "download": false,
+    "fix": true,
+    "modernize": true,
+    "resilient": false,
+    "resolve": true,
+    "simpler": true,
+    "strict": false,
+    "typer": true,
+    "use_id": false,
+    "version": 0,
+    "vocabularize": true
+  },
   "$": {
     "config": {
       "": "$ANY"

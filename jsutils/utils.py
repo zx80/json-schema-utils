@@ -3,6 +3,7 @@ from urllib.parse import quote, unquote
 import logging
 import sys
 import re
+from importlib.metadata import version as pkg_version
 
 log = logging.getLogger("JSU")
 
@@ -147,9 +148,7 @@ def schemapath_to_urlpath(path: SchemaPath) -> str:
         f"{encode_url(str(s[0]))}/{encode_url(str(s[1]))}" for s in path
     )
 
-
 _IS_ABS_URL = re.compile(r"((https?|file)://|urn:)").match
-
 
 def is_abs_url(s: str) -> bool:
     """Guess if a reference is some kind of absolute URL."""
@@ -173,3 +172,21 @@ def is_none(schema: JsonSchema) -> bool:
         return not schema
     assert isinstance(schema, dict)
     return "type" in schema and isinstance(schema["type"], list) and not schema["type"]
+
+def jsu_version(with_backend: bool = False) -> str:
+    """Build and return version string."""
+    version_pkg = pkg_version("json_schema_utils")
+    try:
+        version_ref = (Path(__file__).parent / "VERSION").read_text().strip()
+        # NOTE this does not work well with symbolic links
+        from setuptools_git_versioning import get_version
+        version = str(get_version(root=Path(__file__).parent.parent))
+        if not version.startswith(version_ref):
+            version = version_pkg
+    except Exception as e:
+        log.debug(f"error while recomputing version: {e}")
+        version = version_pkg
+    if with_backend:
+        import json_model
+        version += " (jmc backend " + json_model.jmc_version() + ")"
+    return version

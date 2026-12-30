@@ -11,14 +11,13 @@ import argparse
 import tempfile
 import subprocess
 from pathlib import Path
-from importlib.metadata import version as pkg_version
 
 import json_model
 
 logging.basicConfig()
 
 from .schemas import Schemas
-from .utils import log, JSUError, JsonSchema, Jsonable
+from .utils import log, JSUError, JsonSchema, Jsonable, jsu_version
 from .recurse import hasDirectRef
 from .inline import inlineRefs
 from .simplify import simplifySchema, scopeDefs
@@ -28,25 +27,6 @@ from .jtd import valid_jtd_schema, _jtd2js, _jtd2jm
 from .resolver import Resolver
 from .types import computeTypes
 
-#
-# Pedestrian extraction of the version
-#
-def jsu_version(with_backend: bool = False) -> str:
-    """Build and return version string."""
-    version_pkg = pkg_version("json_schema_utils")
-    try:
-        version_ref = (Path(__file__).parent / "VERSION").read_text().strip()
-        # NOTE this does not work well with symbolic links
-        from setuptools_git_versioning import get_version
-        version = str(get_version(root=Path(__file__).parent.parent))
-        if not version.startswith(version_ref):
-            version = version_pkg
-    except Exception as e:
-        log.debug(f"error while recomputing version: {e}")
-        version = version_pkg
-    if with_backend:
-        version += " (jmc backend " + json_model.jmc_version() + ")"
-    return version
 
 class VersionAction(argparse.Action):
     """Show version on --version."""
@@ -476,6 +456,14 @@ def jsu_model(xargs: list[str]|None = None) -> int:
         help="apply vocabulary filter (*)")
     arg("--no-vocab", dest="vocab", action="store_false",
         help="do not apply vocabulary filter")
+    arg("--options", default=True, action="store_true",
+        help="show conversion options in generated model (*)")
+    arg("--no-options", dest="options", action="store_false",
+        help="do not show conversion options in generated model")
+    arg("--testing", default=False, action="store_true",
+        help="whether under testing")
+    arg("--no-testing", dest="testing", action="store_false",
+        help="not under testing (*)")
     # NOTE this is necessary to handle older schema versions
     arg("--modernize", default=True, action="store_true",
         help="modernize schema (*)")
@@ -506,8 +494,8 @@ def jsu_model(xargs: list[str]|None = None) -> int:
                 use_id=args.id, strict=args.strict, fix=args.fix,
                 vocabularize=args.vocab, modernize=args.modernize,
                 simpler=args.simple, typer=args.type, resilient=args.resilient,
-                version=args.sversion, resolver=resolver,
-                level=args.level, download=args.download,
+                version=args.sversion, resolver=resolver, download=args.download,
+                options=args.options, testing=args.testing, level=args.level,
             )
         except Exception as e:
             log.error(e, exc_info=args.level == logging.DEBUG)
@@ -577,6 +565,14 @@ def jsu_compile(xargs: list[str]|None = None) -> int:
         help="simplify schema before conversion (*)")
     arg("--no-simple", dest="simple", action="store_false",
         help="do not simplify schema before conversion")
+    arg("--options", default=True, action="store_true",
+        help="show conversion options in generated model (*)")
+    arg("--no-options", dest="options", action="store_false",
+        help="do not show conversion options in generated model")
+    arg("--testing", default=False, action="store_true",
+        help="whether under testing")
+    arg("--no-testing", dest="testing", action="store_false",
+        help="not under testing (*)")
 
     # remote schemas
     arg("--cache", type=str, default=None, help="cache directory for remote schemas")
@@ -630,8 +626,8 @@ def jsu_compile(xargs: list[str]|None = None) -> int:
             use_id=args.id, strict=args.strict, fix=args.fix,
             vocabularize=args.vocab, modernize=args.modernize,
             typer=args.type, simpler=args.simple, resilient=args.resilient,
-            version=args.sversion, resolver=resolver,
-            level=args.level, download=args.download,
+            version=args.sversion, resolver=resolver, download=args.download,
+            options=args.options, testing=args.testing, level=args.level,
         )
     except Exception as e:
         log.error(f"schema to model conversion for {args.schema} failed")

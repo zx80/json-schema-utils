@@ -7,7 +7,7 @@ import json
 
 from .utils import TYPED_KEYWORDS, KEYWORD_TYPE, META_KEYS, IGNORE, ALL_TYPES, FORMAT_HINT
 from .utils import JsonSchema, SchemaPath, SchemaPathSegment, Jsonable, JSUError
-from .utils import decode_url, schemapath_to_urlpath, is_abs_url
+from .utils import decode_url, schemapath_to_urlpath, is_abs_url, jsu_version
 from .utils import only, has_none, has_any, has_count, is_none, is_any, has_all
 from .inline import mergeProperty, mergeSchemas
 from .recurse import recurseSchema, log as rec_log
@@ -2214,11 +2214,13 @@ def schema2id(schema: JsonSchema, keep_format: bool = True) -> str:
 
 def schema_to_model(
         schema: JsonSchema, schema_name: str, resolver: Resolver,
+        # conversion options
         vocabularize: bool = True, modernize: bool = True,
         typer: bool = False, simpler: bool = False, fix: bool = True,
         use_id: bool = False, strict: bool = True, resolve: bool = True,
-        resilient: bool = False, version: int = 0, level: int = logging.INFO,
-        download: bool = False):
+        resilient: bool = False, version: int = 0, download: bool = False,
+        # verbosity
+        options: bool = True, testing: bool = False, level: int = logging.INFO):
     """Convert a JSON Schema to a JSON Model."""
 
     log.setLevel(level)
@@ -2271,4 +2273,22 @@ def schema_to_model(
             if resilient:
                 model = "$ANY"
             raise
+
+    if options and isinstance(model, dict):
+        model["#.jsu"] = {
+            "vocabularize": vocabularize,
+            "modernize": modernize,
+            "typer": typer,
+            "simpler": simpler,
+            "fix": fix,
+            "use_id": use_id,
+            "strict": strict,
+            "resolve": resolve,
+            "resilient": resilient,
+            "version": version,
+            "download": download,
+        }
+        if not testing:
+            model["#.jsu"]["jsu"] = jsu_version(False)
+
     return model
