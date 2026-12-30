@@ -161,6 +161,13 @@ Run a JSON Schema Test Suite case.
 jsu runner --quiet --schema-version 7 $JSTS_HOME/validation/tests/const.json
 ```
 
+## Contributing
+
+Please take note of our [NO AI](.NO_AI/README.md) contribution policy:
+
+- Contributions written by humans are welcome, feel free to PR, report issues, suggest ideads.
+- Contributions written with AI/LLM tools (eg an agent), are **not** welcome.
+
 ## TODO
 
 - propagate non type under containers (`*Of`, `if`, `then`, `else`, reference?)
