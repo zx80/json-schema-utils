@@ -10,7 +10,6 @@ import logging
 import argparse
 import tempfile
 import subprocess
-from pathlib import Path
 
 import json_model
 
