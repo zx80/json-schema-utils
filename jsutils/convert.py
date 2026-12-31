@@ -2177,11 +2177,12 @@ ID2MODEL: dict[str, tuple[str|None, str|None]] = {
 
 # https://spec.openapis.org/oas/#schema-iterations
 # OpenAPI 3.1 schema iterations
-for pubdate in [
-        "2021-03-02", "2021-04-15", "2021-05-20", "2021-09-28", "2022-02-27", "2022-10-07",
-        "2024-11-14", "2025-02-13", "2025-08-31", "2025-09-15", "2025-11-23", "2026-08-03",
-        "2026-11-05"
-    ]:
+_OPENAPI_31: list[str] = [
+    "2021-03-02", "2021-04-15", "2021-05-20", "2021-09-28", "2022-02-27", "2022-10-07",
+    "2024-11-14", "2025-02-13", "2025-08-31", "2025-09-15", "2025-11-23", "2026-08-03",
+    "2026-11-05"
+]
+for pubdate in _OPENAPI_31:
     ID2MODEL[f"https://spec.openapis.org/oas/3.1/schema/{pubdate}"] = (
         f"{JM}/openapi-31.model.json",
         f"{JM}/openapi-31-compat.model.json",

@@ -149,6 +149,7 @@ def schemapath_to_urlpath(path: SchemaPath) -> str:
         f"{encode_url(str(s[0]))}/{encode_url(str(s[1]))}" for s in path
     )
 
+
 _IS_ABS_URL = re.compile(r"((https?|file)://|urn:)").match
 
 def is_abs_url(s: str) -> bool:
