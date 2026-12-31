@@ -1,5 +1,12 @@
 # JSON Schema Utils Versions
 
+## JSU 1.0.6 on 2026-12-31
+
+- pr: add _NO AI_ policy file copied from `yt-dlp` repository
+- convert: add conversion options as comments to output
+- convert: add compat models for OpenAPI 3.1.x
+- jsu: factor out common model options
+
 ## JSU 1.0.5 on 2026-12-24
 
 - convert: add compat variant for `geo`
