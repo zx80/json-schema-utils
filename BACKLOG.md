@@ -1,6 +1,7 @@
 # JSON Schema Utils Backlog
 
-- [ ] jsts: update to latest release
+- [x] jsts: update to latest release
+- [ ] jsts: fix new addition fails
 - [ ] jsts: consider running some/all `validation/tests/optional/*.json`?
 - [ ] pr: coverage?
 - [ ] model: handle predef collisions gracefully?
